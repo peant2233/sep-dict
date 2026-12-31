@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEP 哲学词典 · 斯坦福哲学百科全书中文检索版</title>
+  <meta name="description" content="在本地检索和阅读斯坦福哲学百科全书（SEP）词条，中文译文来自 SEP-CN 项目。">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      const saved = localStorage.getItem('sep-theme');
+      const system = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || system;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/static/style.css?v=20261231c">
+  <script src="/static/mathjax-config.js?v=20261231c" defer></script>
+  <script src="/static/app.js?v=20261231c" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="SEP 哲学词典首页">
+        <span class="brand-mark" aria-hidden="true">哲</span>
+        <span class="brand-copy">
+          <span class="brand-title">SEP 哲学词典</span>
+          <span class="brand-sub">Stanford Encyclopedia of Philosophy</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="/" data-nav="home">词典</a>
+        <a href="/browse" data-nav="browse">分类</a>
+        <a href="/bookmarks" data-nav="bookmarks">收藏</a>
+        <a href="/about" data-nav="about">关于</a>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger" id="open-search" type="button" aria-label="搜索词条">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+          <span class="search-trigger-label">搜索</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button class="icon-button" id="open-ai-settings" type="button" aria-label="AI 参考设置" title="AI 参考设置">
+          <svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg>
+        </button>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="切换深浅色主题">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="page-loading" id="initial-loading">
+      <div class="loading-mark">哲</div>
+      <p>正在翻开词典…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">哲</span>
+        <div>
+          <strong>SEP 哲学词典</strong>
+          <p>一个本地的、可检索的中文 SEP 阅读器。</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="/about">关于本词典</a>
+        <a href="https://plato.stanford.edu/" target="_blank" rel="noopener">SEP 原站 ↗</a>
+        <a href="https://github.com/Rivensa/SEP-CN" target="_blank" rel="noopener">SEP-CN 项目 ↗</a>
+      </div>
+      <p class="footer-fine">非官方本地镜像 · 中文译文由 SEP-CN 提供（机器翻译，仅供参考） · 引用请以 SEP 英文原版为准。</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="回到顶部">
+    <svg class="icon" aria-hidden="true"><use href="#i-up"></use></svg>
+  </button>
+
+  <dialog class="search-dialog" id="search-dialog" aria-label="搜索词条">
+    <div class="search-dialog-panel">
+      <form class="overlay-search-form" id="overlay-search-form" role="search" autocomplete="off">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input id="overlay-search-input" type="search" name="q" placeholder="搜索词条、作者或正文…" aria-label="搜索中文词条、英文原名或正文" spellcheck="false">
+        <button class="icon-button" type="button" id="overlay-search-close" aria-label="关闭搜索">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </form>
+      <div class="overlay-results" id="overlay-results">
+        <div class="overlay-empty">
+          <p class="eyebrow">SEARCH</p>
+          <p>输入关键词，开始检索。</p>
+          <div class="overlay-hints">
+            <button type="button" class="hint-chip" data-overlay-term="道德运气">道德运气</button>
+            <button type="button" class="hint-chip" data-overlay-term="康德">康德</button>
+            <button type="button" class="hint-chip" data-overlay-term="知识论证">知识论证</button>
+            <button type="button" class="hint-chip" data-overlay-term="正义">正义</button>
+          </div>
+        </div>
+      </div>
+      <div class="overlay-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>Enter</kbd> 查看全部结果</span>
+        <span><kbd>Esc</kbd> 关闭</span>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="search-dialog ai-dialog" id="ai-settings-dialog" aria-label="AI 参考设置">
+    <div class="search-dialog-panel">
+      <form class="ai-settings-form" id="ai-settings-form" autocomplete="off">
+        <div class="ai-dialog-head">
+          <div>
+            <p class="eyebrow">AI REFERENCE</p>
+            <h2>参考生成设置</h2>
+          </div>
+          <button class="icon-button" type="button" id="ai-settings-close" aria-label="关闭设置">
+            <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+        <p class="ai-dialog-lead">为暂无中文正文的 SEP 词条生成一段简短的中文参考。支持 OpenAI 兼容的 Chat Completions API。</p>
+        <label class="field">
+          <span>服务预设</span>
+          <select id="ai-preset">
+            <option value="deepseek">DeepSeek</option>
+            <option value="openai">OpenAI</option>
+            <option value="ollama">Ollama（本地）</option>
+            <option value="custom">自定义 OpenAI 兼容服务</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>API Base URL</span>
+          <input id="ai-base" type="url" placeholder="https://api.deepseek.com" spellcheck="false">
+        </label>
+        <label class="field">
+          <span>模型</span>
+          <input id="ai-model" type="text" placeholder="deepseek-chat" spellcheck="false">
+        </label>
+        <label class="field">
+          <span>API Key</span>
+          <input id="ai-key" type="password" placeholder="留空则使用服务器端配置" autocomplete="off">
+        </label>
+        <label class="check-inline ai-auto">
+          <input type="checkbox" id="ai-auto">
+          <span>打开待译词条时自动生成参考</span>
+        </label>
+        <p class="ai-dialog-note">API Key 只保存在当前浏览器的 localStorage 中，只在你生成参考时经本地服务器发送给你设置的服务商，不会写入词典数据库。生成的中文参考会缓存在本地，供下次直接阅读。</p>
+        <p class="ai-dialog-status" id="ai-server-status" hidden></p>
+        <div class="ai-dialog-actions">
+          <button class="button ghost" type="button" id="ai-settings-cancel">取消</button>
+          <button class="button primary" type="submit">保存设置</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"></path></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4Z"></path></symbol>
+    <symbol id="i-bookmark-filled" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4Z"></path></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"></path></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"></path></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"></path></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"></path></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.2a3 3 0 0 1 0 5.6M17 14.6a5.4 5.4 0 0 1 4.5 5.4"></path></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Z"></path><path d="M4 5.5v16"></path></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7Z"></path><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"></path></symbol>
+  </svg>
+  <noscript><div class="noscript">这个本地词典需要启用 JavaScript 才能检索和显示条目。</div></noscript>
+</body>
+</html>

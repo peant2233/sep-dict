@@ -1,0 +1,4 @@
+# Build-time only. The running dictionary and server use the Python standard library.
+markdown-it-py>=4.0
+nh3>=0.3
+lxml>=5.0

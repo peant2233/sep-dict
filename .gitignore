@@ -1,0 +1,23 @@
+# local secrets and local configuration
+ai_config.json
+.env
+
+# build dependencies and generated artifacts
+.venv/
+.builddeps/
+.tmp/
+work/
+__pycache__/
+*.py[cod]
+
+# upstream content and local databases — do not commit
+data/sep.db
+data/*.db-wal
+data/*.db-shm
+source/SEP-CN-main/
+source/SEP-CN-main.zip
+source/sep-contents.html
+
+# editor/OS noise
+.DS_Store
+Thumbs.db

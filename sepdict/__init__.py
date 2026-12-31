@@ -1,0 +1,1 @@
+"""Local bilingual SEP dictionary."""

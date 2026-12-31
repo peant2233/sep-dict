@@ -74,6 +74,8 @@ python server.py --open
 - 仓库不内置任何 API Key；不配置时，AI 参考区域不会发起调用。Ollama 等本机服务可以留空 Key。
 - AI 生成内容不是 SEP 官方译文或作者表述，可能与英文原文有出入；界面会标注“仅供参考”，请对照原典。
 
+![AI 参考示例](screenshots/ai-reference.png)
+
 ![AI 参考设置](screenshots/ai-settings.png)
 
 ## 目录结构
